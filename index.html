@@ -55,6 +55,8 @@
   .btn svg { width: 14px; height: 14px; }
   .link { font: inherit; background: none; border: none; color: var(--ink); cursor: pointer; padding: 2px 2px 4px; background-image: var(--hand-line); background-repeat: no-repeat;
           background-size: 100% 6px; background-position: 0 100%; }
+  button:focus:not(:focus-visible) { outline: none; }
+  button:focus-visible { outline: 1.5px dashed var(--ink-2); outline-offset: 2px; }
   kbd { font-family: var(--type); font-size: 11px; color: var(--ink-2); padding: 0 4px; border: 1px solid var(--rule-soft); border-radius: 3px; }
 
   /* ---------- 主体 ---------- */
@@ -255,9 +257,6 @@
           </div>
           <div class="row"><label>风格</label><span class="lead"></span>
             <div class="opts" id="modeSeg"><button data-v="balanced" class="on">均衡</button><button data-v="vivid">鲜艳</button><button data-v="dominant">主色</button><button data-v="muted">柔和</button></div>
-          </div>
-          <div class="row"><label>排序</label><span class="lead"></span>
-            <div class="opts" id="sortSeg"><button data-v="light" class="on">明度</button><button data-v="hue">色相</button><button data-v="weight">占比</button></div>
           </div>
         </div>
         <div class="acts">
@@ -786,7 +785,7 @@ function updateChrome() {
   document.documentElement.style.setProperty('--stamp', `rgb(${st})`);
   $('#caption').textContent = `Hue · Group ${pad2(seed)}`;
   $('#printNo').textContent = pad2(seed);
-  $('#meta').textContent = `${colors.length} 色 · ${MODE_CN[state.mode]} · 依${{ light: '明度', hue: '色相', weight: '占比' }[state.sort]}排列`;
+  $('#meta').textContent = `${colors.length} 色 · ${MODE_CN[state.mode]}`;
   $('#countOut').textContent = state.count;
 }
 
@@ -900,7 +899,6 @@ function seg(id, key, after) {
   };
 }
 seg('#modeSeg', 'mode', () => { colors.forEach(c => c.locked = false); extract(false); });
-seg('#sortSeg', 'sort', () => { if (!colors.length) return; sortColors(); render(true); });
 const setCount = n => { state.count = Math.max(3, Math.min(8, n)); $('#countOut').textContent = state.count; extract(false); };
 $('#minus').onclick = () => setCount(state.count - 1);
 $('#plus').onclick = () => setCount(state.count + 1);
